@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Personal Website - Template</title>
+    <!-- 引入 Tailwind CSS (样式引擎) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Lucide Icons (图标库) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        /* 简单的平滑滚动效果 */
+        html { scroll-behavior: smooth; }
+        /* 针对移动端的微调 */
+        .mobile-menu-hidden { display: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased">
+
+    <!-- 导航栏 Navigation -->
+    <nav class="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur">
+        <div class="container mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
+            <!-- 左侧 Logo / 名字 -->
+            <div class="font-bold text-xl tracking-tight flex items-center gap-2">
+                <i data-lucide="graduation-cap" class="h-6 w-6 text-blue-600"></i>
+                <span>Alex Chen</span> <!-- 修改这里：你的名字 -->
+            </div>
+            
+            <!-- 桌面端菜单 Desktop Menu -->
+            <div class="hidden md:flex gap-8">
+                <a href="#about" class="text-sm font-medium hover:text-blue-600 transition-colors py-2">About</a>
+                <a href="#news" class="text-sm font-medium hover:text-blue-600 transition-colors py-2">News</a>
+                <a href="#publications" class="text-sm font-medium hover:text-blue-600 transition-colors py-2">Publications</a>
+                <a href="#contact" class="text-sm font-medium hover:text-blue-600 transition-colors py-2">Contact</a>
+            </div>
+
+            <!-- 移动端菜单按钮 Mobile Button -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 text-slate-600">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+
+        <!-- 移动端下拉菜单 Mobile Menu (默认隐藏) -->
+        <div id="mobile-menu" class="mobile-menu-hidden md:hidden border-b bg-white px-4 py-4 flex flex-col gap-2 shadow-lg">
+            <a href="#about" class="block py-2 text-sm font-medium hover:text-blue-600">About</a>
+            <a href="#news" class="block py-2 text-sm font-medium hover:text-blue-600">News</a>
+            <a href="#publications" class="block py-2 text-sm font-medium hover:text-blue-600">Publications</a>
+            <a href="#contact" class="block py-2 text-sm font-medium hover:text-blue-600">Contact</a>
+        </div>
+    </nav>
+
+    <!-- 主体内容 Main Content -->
+    <main class="container mx-auto px-4 md:px-6 py-12 space-y-20 max-w-4xl">
+        
+        <!-- 个人简介 Hero Section -->
+        <section id="about" class="grid md:grid-cols-3 gap-8 items-start">
+            <!-- 头像区域 -->
+            <div class="md:col-span-1 flex justify-center md:justify-start">
+                <div class="relative w-48 h-48 md:w-full md:h-auto aspect-square rounded-xl overflow-hidden shadow-lg border-2 border-slate-100">
+                    <!-- 修改这里：src 换成你自己的照片路径，例如 "images/me.jpg" -->
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Alex" alt="Profile" class="object-cover w-full h-full bg-slate-100" />
+                </div>
+            </div>
+            
+            <!-- 简介文字 -->
+            <div class="md:col-span-2 space-y-5">
+                <div>
+                    <h1 class="text-4xl font-extrabold tracking-tight lg:text-5xl text-slate-900">Alex Chen</h1>
+                    <p class="text-xl text-slate-500 mt-2">Ph.D. Candidate in Computer Science</p>
+                    <p class="text-lg text-blue-600 font-medium">Stanford University</p>
+                </div>
+                
+                <p class="text-slate-600 leading-relaxed text-lg">
+                    I am a third-year Ph.D. student at the AI Lab, advised by Prof. Jane Doe. 
+                    My research interests lie at the intersection of <strong class="text-slate-800">Computer Vision</strong> and <strong class="text-slate-800">Natural Language Processing</strong>.
+                </p>
+
+                <!-- 社交按钮 -->
+                <div class="flex flex-wrap gap-3 pt-2">
+                    <a href="mailto:alex@example.com" class="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-slate-200 bg-white text-sm font-medium hover:bg-slate-50 transition-colors">
+                        <i data-lucide="mail" class="h-4 w-4"></i> Email
+                    </a>
+                    <a href="#" class="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-slate-200 bg-white text-sm font-medium hover:bg-slate-50 transition-colors">
+                        <i data-lucide="file-text" class="h-4 w-4"></i> CV
+                    </a>
+                    <a href="#" class="p-2 text-slate-500 hover:text-black transition-colors">
+                        <i data-lucide="github" class="h-5 w-5"></i>
+                    </a>
+                    <a href="#" class="p-2 text-slate-500 hover:text-blue-400 transition-colors">
+                        <i data-lucide="twitter" class="h-5 w-5"></i>
+                    </a>
+                    <a href="#" class="p-2 text-slate-500 hover:text-blue-600 transition-colors">
+                        <i data-lucide="book-open" class="h-5 w-5"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 新闻动态 News Section -->
+        <section id="news" class="space-y-6">
+            <div class="flex items-center gap-2 border-b border-slate-200 pb-3">
+                <h2 class="text-2xl font-bold tracking-tight">News</h2>
+            </div>
+            <div class="space-y-4">
+                <!-- 新闻条目 -->
+                <div class="flex gap-4 text-slate-600">
+                    <span class="font-mono text-sm text-slate-400 min-w-[80px] pt-1">Dec 2024</span>
+                    <p>One paper accepted to <strong class="text-slate-800">CVPR 2025</strong>!</p>
+                </div>
+                <div class="flex gap-4 text-slate-600">
+                    <span class="font-mono text-sm text-slate-400 min-w-[80px] pt-1">Oct 2024</span>
+                    <p>Started my internship at <strong class="text-slate-800">Google DeepMind</strong>.</p>
+                </div>
+                <div class="flex gap-4 text-slate-600">
+                    <span class="font-mono text-sm text-slate-400 min-w-[80px] pt-1">Sep 2024</span>
+                    <p>Received the Best Paper Award at ICCV Workshop.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 论文列表 Publications Section -->
+        <section id="publications" class="space-y-8">
+            <div class="flex items-center gap-2 border-b border-slate-200 pb-3">
+                <h2 class="text-2xl font-bold tracking-tight">Selected Publications</h2>
+            </div>
+            
+            <div class="grid gap-6">
+                <!-- 论文 1 -->
+                <div class="bg-white rounded-lg border border-slate-200 p-5 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex justify-between items-start gap-4 mb-2">
+                        <h3 class="text-xl font-semibold leading-tight text-blue-700 hover:underline cursor-pointer">
+                            Learning to See the Unseen: Zero-shot Multimodal Understanding
+                        </h3>
+                        <span class="text-slate-400 text-sm font-mono whitespace-nowrap">2024</span>
+                    </div>
+                    <div class="text-base text-slate-700 font-medium mb-2">
+                        <!-- 你的名字加粗 -->
+                        <strong>Alex Chen</strong>, Jane Doe, John Smith
+                    </div>
+                    <p class="text-slate-500 italic mb-4">CVPR 2024</p>
+                    
+                    <div class="flex items-center justify-between mt-4">
+                        <div class="flex gap-2">
+                            <span class="inline-flex items-center rounded-full border border-slate-200 px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 text-slate-950">
+                                Computer Vision
+                            </span>
+                            <span class="inline-flex items-center rounded-full border border-slate-200 px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 text-slate-950">
+                                Zero-shot
+                            </span>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="#" class="text-sm flex items-center gap-1 text-slate-500 hover:text-blue-600">
+                                <i data-lucide="file-text" class="h-3 w-3"></i> Paper
+                            </a>
+                            <a href="#" class="text-sm flex items-center gap-1 text-slate-500 hover:text-black">
+                                <i data-lucide="github" class="h-3 w-3"></i> Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 论文 2 -->
+                <div class="bg-white rounded-lg border border-slate-200 p-5 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex justify-between items-start gap-4 mb-2">
+                        <h3 class="text-xl font-semibold leading-tight text-blue-700 hover:underline cursor-pointer">
+                            Generative Agents for Interactive Environments
+                        </h3>
+                        <span class="text-slate-400 text-sm font-mono whitespace-nowrap">2023</span>
+                    </div>
+                    <div class="text-base text-slate-700 font-medium mb-2">
+                        <strong>Alex Chen</strong>, Alan Turing
+                    </div>
+                    <p class="text-slate-500 italic mb-4">NeurIPS 2023 (Oral)</p>
+                    <div class="flex items-center justify-between mt-4">
+                        <div class="flex gap-2">
+                            <span class="inline-flex items-center rounded-full border border-slate-200 px-2.5 py-0.5 text-xs font-semibold text-slate-950">RL</span>
+                            <span class="inline-flex items-center rounded-full border border-slate-200 px-2.5 py-0.5 text-xs font-semibold text-slate-950">Generative AI</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="#" class="text-sm flex items-center gap-1 text-slate-500 hover:text-blue-600">
+                                <i data-lucide="file-text" class="h-3 w-3"></i> Paper
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 联系方式 Contact Section -->
+        <section id="contact" class="space-y-6 pb-12">
+            <div class="flex items-center gap-2 border-b border-slate-200 pb-3">
+                <h2 class="text-2xl font-bold tracking-tight">Contact</h2>
+            </div>
+            <div class="bg-slate-100 p-6 rounded-lg grid md:grid-cols-2 gap-6">
+                <div class="flex items-start gap-3">
+                    <i data-lucide="map-pin" class="h-5 w-5 text-slate-500 mt-1"></i>
+                    <div>
+                        <h3 class="font-semibold text-slate-900">Office</h3>
+                        <p class="text-slate-600">Gates Computer Science Building<br>Stanford, CA</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <i data-lucide="mail" class="h-5 w-5 text-slate-500 mt-1"></i>
+                    <div>
+                        <h3 class="font-semibold text-slate-900">Email</h3>
+                        <p class="text-slate-600">alex.chen@example.edu</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-slate-200 py-8 text-center text-slate-500 text-sm bg-white">
+        <p>© 2025 Alex Chen. Built with HTML & Tailwind CSS.</p>
+    </footer>
+
+    <!-- 脚本逻辑：处理图标渲染和移动端菜单 -->
+    <script>
+        // 1. 初始化图标
+        lucide.createIcons();
+
+        // 2. 移动端菜单逻辑
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('mobile-menu-hidden');
+        });
+
+        // 点击菜单链接后自动收起菜单
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('mobile-menu-hidden');
+            });
+        });
+    </script>
+</body>
+</html>
